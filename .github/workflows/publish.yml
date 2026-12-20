@@ -9,3 +9,4 @@ permissions:
 jobs:
   site:
     uses: wanqingrongruo/RONI_BLOG/.github/workflows/build.yml@main
+    secrets: inherit
