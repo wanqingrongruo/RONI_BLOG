@@ -117,8 +117,8 @@ flowchart TD
 ### 第四步 · 手动跑一次，再观察自动发布
 
 1. 打开 [Actions → 1 · 触发博客发布](https://github.com/wanqingrongruo/RONI_BLOG/actions/workflows/publish.yml)，点 **Run workflow**，选 `main` 并运行。更新密钥或变量本身不会触发发布。
-2. 回到 [Actions 列表](https://github.com/wanqingrongruo/RONI_BLOG/actions)，打开新出现的 **2 · 构建并上线博客**。第一条成功只代表调度完成。展开第二条的 `site / cloudbase`，依次查看下载、上传和线上验证。
-3. 打开默认域名下的 `/health.json`，核对 `revision` 是否等于本次构建实际取出的 main 提交号。再打开首页、文章和 `/feed.xml`。测试站沿用 Pages 的 RSS 文章链接，避免把临时域名发给订阅者。
+2. 回到 [Actions 列表](https://github.com/wanqingrongruo/RONI_BLOG/actions)，按分支辨认两条记录。两条记录可能同名。`main` 上的 [dispatch 示例](https://github.com/wanqingrongruo/RONI_BLOG/actions/runs/50618026021) 成功仅代表调度完成。打开 `gh-pages` 上的[实际部署示例](https://github.com/wanqingrongruo/RONI_BLOG/actions/runs/50618043256)，展开 [site / cloudbase](https://github.com/wanqingrongruo/RONI_BLOG/actions/runs/50618043256/job/156189512259)，依次查看下载、上传和线上验证。
+3. 打开默认域名下的 `/health.json`，核对 `revision` 是否等于本次构建实际取出的 main 提交号。上面那次部署的版本以 `8843f06` 开头。只改 Issue 时提交号不变，还要对照首页、文章和 `/feed.xml` 的内容。测试站沿用 Pages 的 RSS 文章链接，避免把临时域名发给订阅者。
 4. 以后推送 main、站长发文或北京时间每天 09:23 的定时任务都会触发构建。定时执行可能延迟。更新内容会覆盖同名文件，控制台手动改过的同名文件也会被替换。
 
 ### 遇到问题先看哪一步
