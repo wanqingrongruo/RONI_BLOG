@@ -12,7 +12,8 @@
     "build:cloud": "node scripts/build.mjs --cloud",
     "dev": "node scripts/build.mjs && node scripts/preview.mjs",
     "preview": "node scripts/preview.mjs",
-    "post": "node scripts/post.mjs"
+    "post": "node scripts/post.mjs",
+    "verify": "node scripts/verify.mjs"
   },
   "dependencies": {
     "markdown-it": "15.1.1",

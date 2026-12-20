@@ -140,7 +140,7 @@ dialog input { font-size:16px; height:48px; margin:1.25em 0; }
   .row time { grid-column:1; font-size:13px; letter-spacing:.055em; padding:0; margin-bottom:.6em; }
   .row div { grid-column:1; }
   .row h3 { font-size:1.16em; line-height:1.48; }
-  .row p { line-height:1.6; margin-bottom:0; }
+  .row p { line-height:1.65; margin-bottom:0; letter-spacing:0; font-size:14px; text-wrap:balance; margin-right:-1.45em; }
   .row .arrow { grid-column:2; grid-row:2; margin-top:.22em; }
   .row small { position:absolute; left:106px; top:1.51em; line-height:17px; font-size:13px; border-left:1px solid var(--line); padding-left:12px; }
   .page { margin:1.9em auto; padding:0; }

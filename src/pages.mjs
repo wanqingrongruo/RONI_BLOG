@@ -15,7 +15,7 @@ export function home(posts) {
     <p>一名 iOS 开发者，记录从移动端到全栈的学习笔记。</p>
     <div class="social"><a href="https://github.com/${owner}" aria-label="GitHub">${icon('github')}</a>
     <a class="feed-link" aria-label="订阅 RSS" href="feed.xml">${icon('rss')}</a></div></div>
-    <img src="desk.webp" width="1922" height="818" alt="松林和群山前，一台微笑的电脑旁放着红色咖啡杯">
+    <img src="desk.webp" width="1400" height="596" alt="松林和群山前，一台微笑的电脑旁放着红色咖啡杯">
   </section>
   <section aria-labelledby="latest">
     <div class="bar latest"><h2 id="latest">最新文章</h2>
