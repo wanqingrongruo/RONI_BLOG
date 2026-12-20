@@ -10,11 +10,14 @@ jobs:
   build:
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    outputs:
+      revision: ${{ steps.source.outputs.commit }}
     permissions:
       contents: read
       issues: read
     steps:
       - uses: actions/checkout@v6
+        id: source
         with:
           ref: main
           persist-credentials: false
@@ -44,3 +47,53 @@ jobs:
     steps:
       - uses: actions/deploy-pages@v5
         id: pages
+  azure:
+    # 由 gh-pages 的入口调用。未开通 Azure 或主动关闭镜像时照常发布 Pages。
+    if: github.ref == 'refs/heads/gh-pages' && vars.AZURE_SITE_URL != ''
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    permissions:
+      contents: read
+    environment:
+      name: azure-blog
+      url: ${{ steps.upload.outputs.static_web_app_url }}
+    env:
+      AZURE_SITE_URL: ${{ vars.AZURE_SITE_URL }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ needs.build.outputs.revision }}
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version-file: .nvmrc
+      - uses: actions/download-artifact@v8
+        with:
+          name: github-pages
+          path: snapshot
+      - name: 从同一份构建产物准备 Azure 站点
+        run: |
+          mkdir dist
+          tar -xf snapshot/artifact.tar -C dist
+          npm ci --ignore-scripts
+          npm run stage:azure
+      - name: 部署到 Azure Static Web Apps
+        id: upload
+        uses: Azure/static-web-apps-deploy@1a947af9992250f3bc2e68ad0754c0b0c11566c9 # v1
+        with:
+          azure_static_web_apps_api_token: ${{ secrets.AZURE_STATIC_WEB_APPS_API_TOKEN }}
+          action: upload
+          production_branch: gh-pages
+          app_location: dist-azure
+          api_location: ''
+          output_location: ''
+          skip_app_build: true
+          skip_api_build: true
+      - name: 检查 Azure 线上版本和文章、RSS
+        run: |
+          for attempt in 1 2 3 4; do
+            if npm run verify -- "$AZURE_SITE_URL" --snapshot dist-azure; then exit 0; fi
+            sleep 15
+          done
+          exit 1

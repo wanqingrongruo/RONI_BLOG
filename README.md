@@ -23,6 +23,7 @@
 | 3. 内容和接口 | 用程序发文、编辑、下架，接入 Swift | [发布与接口](docs/publish.md) |
 | 4. RSS | 订阅这个博客，给归档接一个新订阅源 | [双向 RSS](docs/publish.md#rss) |
 | 5. 运维 | 排查 404、限流、缓存，恢复上一个版本 | [排错和回滚](docs/workflow.md#ops) |
+| 5.1 双站部署 | 保留 GitHub Pages，接入 Azure Free，测量国内访问速度 | [Azure 配置与对比测速](docs/azure.md) |
 | 6. 正式域名和后端 | 规划独立域名、国内访问和数据库 | [下一阶段](docs/workflow.md#next) |
 
 ## 本地运行

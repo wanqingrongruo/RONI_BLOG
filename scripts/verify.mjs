@@ -1,8 +1,15 @@
 import assert from 'node:assert/strict'
+import { readFile } from 'node:fs/promises'
+import { join } from 'node:path'
+import { parseArgs } from 'node:util'
 import { siteURL } from '../src/site.mjs'
 import { parseFeed } from '../src/feeds.mjs'
 
-const base = process.argv[2] || siteURL
+const { positionals, values } = parseArgs({
+  allowPositionals: true,
+  options: { snapshot: { type: 'string' } }
+})
+const base = positionals[0] || siteURL
 const version = Date.now()
 async function read(path, type) {
   const url = new URL(path, base)
@@ -22,6 +29,14 @@ assert.equal(health.status, 'ok')
 assert.equal(health.posts, posts.length)
 assert.equal(health.sources, reading.length)
 assert.ok(admin.includes('前往 GitHub 发布'))
+if (values.snapshot) {
+  const snapshot = file => readFile(join(values.snapshot, file), 'utf8')
+  assert.deepEqual(health, JSON.parse(await snapshot('health.json')), '线上版本不一致')
+  assert.deepEqual(posts, JSON.parse(await snapshot('api/posts.json')), '文章列表不一致')
+  assert.deepEqual(reading, JSON.parse(await snapshot('api/reading.json')), '外部订阅不一致')
+  assert.equal(xml, await snapshot('feed.xml'), 'RSS 不一致')
+  assert.equal(index, await snapshot('index.html'), '首页不一致')
+}
 const items = parseFeed(xml, { url: siteURL, name: 'Roni' })
 assert.equal(items.length, Math.min(6, posts.length))
 for (const [i, item] of items.entries()) {

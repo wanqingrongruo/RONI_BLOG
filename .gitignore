@@ -1,5 +1,7 @@
 node_modules/
 dist/
+dist-azure/
+.swa/
 .env
 .env.*
 .DS_Store

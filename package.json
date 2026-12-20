@@ -10,10 +10,14 @@
     "test": "node --test",
     "build": "node scripts/build.mjs",
     "build:cloud": "node scripts/build.mjs --cloud",
+    "stage:azure": "node scripts/stage-azure.mjs",
+    "setup:azure": "bash scripts/setup-azure.sh",
     "dev": "node scripts/build.mjs && node scripts/preview.mjs",
     "preview": "node scripts/preview.mjs",
+    "preview:azure": "node scripts/preview.mjs --azure",
     "post": "node scripts/post.mjs",
-    "verify": "node scripts/verify.mjs"
+    "verify": "node scripts/verify.mjs",
+    "compare": "node scripts/compare.mjs"
   },
   "dependencies": {
     "markdown-it": "15.1.1",
