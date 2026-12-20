@@ -12,15 +12,35 @@ environment=azure-blog
 endpoint="repos/$repo/environments/$environment"
 
 fail() { printf '%s\n' "$*" >&2; exit 1; }
+prepare_github() {
+  local found policies
+  command -v gh >/dev/null || fail '请先安装 GitHub CLI 并完成 gh auth login。'
+  [[ "$(gh api "repos/$repo" --jq .permissions.admin)" == true ]] || fail '需要此仓库的管理员登录 GitHub CLI。'
+  found=$(gh api "repos/$repo/environments" --paginate --jq '.environments[].name')
+  if ! grep -Fxq "$environment" <<< "$found"; then
+    gh api -X PUT "$endpoint" --silent --input - <<'JSON'
+{"deployment_branch_policy":{"protected_branches":false,"custom_branch_policies":true}}
+JSON
+  fi
+  policies=$(gh api "$endpoint/deployment-branch-policies" --paginate --jq '.branch_policies[] | .type + ":" + .name')
+  if [[ -z "$policies" ]]; then
+    gh api -X POST "$endpoint/deployment-branch-policies" -f name=gh-pages -f type=branch --silent
+    policies=$(gh api "$endpoint/deployment-branch-policies" --paginate --jq '.branch_policies[] | .type + ":" + .name')
+  fi
+  [[ "$policies" == 'branch:gh-pages' ]] || fail 'azure-blog 的部署规则和预期不同，请先核对。'
+  echo 'GitHub 环境 azure-blog 已就绪，只允许 gh-pages 分支部署。'
+}
+
 case "${1:-}" in
+  prepare-github) prepare_github; exit 0 ;;
   create|connect) ;;
-  *) fail '用法：npm run setup:azure -- create 或 npm run setup:azure -- connect' ;;
+  *) fail '用法：npm run setup:azure -- prepare-github | create | connect' ;;
 esac
 command -v az >/dev/null || fail '请先安装 Azure CLI 并运行 az login。'
-subscription=$(az account show --query id -o tsv) || fail '请先完成 az login。'
-[[ "$(az account show --query state -o tsv)" == Enabled ]] || fail '当前订阅未启用。'
-[[ "$(az account show --query environmentName -o tsv)" == AzureCloud ]] || fail '请使用 Azure 全球版的有效订阅。'
-[[ "$subscription" =~ ^[0-9a-fA-F-]{36}$ ]] || fail '当前账号没有可用的 Azure 订阅。'
+# az login --allow-no-subscriptions 也可能给出 Enabled，此时 id 就是目录 ID。
+subscription=$(az account list --refresh \
+  --query "[?isDefault && state=='Enabled' && id!=tenantId && cloudName=='AzureCloud'].id | [0]" -o tsv) || fail '请先完成 az login。'
+[[ "$subscription" =~ ^[0-9a-fA-F-]{36}$ ]] || fail '当前默认账号只有身份目录或没有可用的 Azure 全球版订阅。请在门户的「订阅」中确认状态，再用 az login 选择已启用的订阅。'
 echo "当前订阅末四位 ${subscription: -4}，资源组 ${group}，应用 ${app}。"
 if [[ "$1" == create ]]; then
   exists=$(az group exists -n "$group" --subscription "$subscription" -o tsv)
@@ -47,20 +67,7 @@ if [[ "$1" == create ]]; then
   exit 0
 fi
 
-command -v gh >/dev/null || fail '请先安装 GitHub CLI 并完成 gh auth login。'
-[[ "$(gh api "repos/$repo" --jq .permissions.admin)" == true ]] || fail '需要此仓库的管理员登录 GitHub CLI。'
-found=$(gh api "repos/$repo/environments" --paginate --jq '.environments[].name')
-if ! grep -Fxq "$environment" <<< "$found"; then
-  gh api -X PUT "$endpoint" --silent --input - <<'JSON'
-{"deployment_branch_policy":{"protected_branches":false,"custom_branch_policies":true}}
-JSON
-fi
-policies=$(gh api "$endpoint/deployment-branch-policies" --paginate --jq '.branch_policies[] | .type + ":" + .name')
-if [[ -z "$policies" ]]; then
-  gh api -X POST "$endpoint/deployment-branch-policies" -f name=gh-pages -f type=branch --silent
-elif [[ "$policies" != 'branch:gh-pages' ]]; then
-  fail 'azure-blog 已有不同的部署规则，请先核对。'
-fi
+prepare_github
 
 # 只经 stdin 传给 gh，令牌不会作为命令行参数或仓库文件保存。
 token=$(az staticwebapp secrets list "${site[@]}" --query properties.apiKey -o tsv)

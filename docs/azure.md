@@ -15,21 +15,23 @@ flowchart LR
 
 Azure 全球版需要一个可用订阅来放置资源。Static Web Apps 选择 Free，使用平台的 HTTPS 地址，无需购买域名。选择区域不会把网站锁定在当地机房，静态资源由 Azure 分发。可查阅微软的[免费计划说明](https://learn.microsoft.com/zh-cn/azure/static-web-apps/plans)和[配额](https://learn.microsoft.com/zh-cn/azure/static-web-apps/quotas)。
 
-如果没有订阅，先在 [Azure 门户](https://portal.azure.com/) 的「订阅」页检查。新用户开通免费帐户可能需要身份和银行卡验证。试用账户的有效期和静态网站 Free 计划是两个概念。请先确认[微软账户规则](https://azure.microsoft.com/zh-cn/pricing/purchase-options/azure-account)，本教程不会自动升级订阅。
+可以先在 [Azure 门户](https://portal.azure.com/) 顶部搜索「订阅」。目录用来确认你是谁，订阅决定你可以在哪里创建资源，Free 是某个网站的服务计划。即使已经通过微软登录和双重验证，也可能只有目录。此时请先确认右上角账号和目录正确。
+
+如果确实没有订阅，新用户可在[微软官网](https://azure.microsoft.com/zh-cn/pricing/purchase-options/azure-account)选择「免费试用 Azure」。需要本人完成手机和银行卡验证，可能有临时预授权。试用结束或额度用尽后，若不转为即用即付，服务会停用。脚本不会开通或升级订阅。如果页面只提供即用即付，先保留 Pages 即可。
 
 本机准备了独立的 Azure CLI 和 GitHub CLI。换电脑时按官方指引安装 [az](https://learn.microsoft.com/zh-cn/cli/azure/install-azure-cli-macos) 和 [gh](https://cli.github.com/)。下面第一行只给当前终端补充工具搜索路径。
 
 ```zsh
 export PATH="$HOME/.cache/roni-blog/azure-cli/bin:$HOME/.cache/roni-blog/bin:$PATH"
 az login --output none
-az account list --query "[].{Name:name,State:state,Default:isDefault}" -o table
+az account list --refresh --query "[?id!=tenantId].{Name:name,State:state,Default:isDefault}" -o table
 ```
 
-在浏览器完成登录。如果浏览器没有弹出，使用 `az login --use-device-code --output none`，只在微软页面输入自己终端刚生成的代码。账号有多个订阅时，执行 `az account set --subscription "你选的订阅名"`。确认选中的订阅已启用，且有创建资源组和网站的权限。
+在浏览器完成登录。如果浏览器没有弹出，使用 `az login --use-device-code --output none`，只在微软页面输入自己终端刚生成的代码。上面的查询会过滤掉仅有目录权限的记录。如果没有输出，先检查订阅，也可先完成第 3 节的 GitHub 环境准备。新开通订阅后再运行一次 `az login`。账号有多个订阅时，执行 `az account set --subscription "你选的订阅名"`。确认选中的订阅已启用，且有创建资源组和网站的权限。
 
 ## 2. 创建 Free 静态站点
 
-以下命令在项目根目录执行。仓库里的[配置脚本](../scripts/setup-azure.sh)分为创建和接入两个步骤。
+以下命令在项目根目录执行。可以在[配置脚本](../scripts/setup-azure.sh)里查看每一步对应的云端操作。
 
 ```zsh
 npm run setup:azure -- create
@@ -48,12 +50,18 @@ SSH 可以推送代码，配置环境密钥还需要仓库管理员授权。先�
 ```zsh
 gh auth login --hostname github.com --web --git-protocol ssh --skip-ssh-key
 gh api user --jq .login
+npm run setup:azure -- prepare-github
+```
+
+`prepare-github` 可以提前创建并检查环境。它不需要 Azure 订阅，不读取令牌，也不会触发部署。等第 2 节返回网站地址后，再执行接入命令。
+
+```zsh
 npm run setup:azure -- connect
 ```
 
-第二个脚本步骤会在该仓库执行以下操作。
+`connect` 会在该仓库执行以下操作。
 
-1. 创建 [azure-blog 部署环境](https://github.com/wanqingrongruo/RONI_BLOG/settings/environments)，只允许 `gh-pages` 分支进入。本站由这个分支的工作流调用 main 上的构建任务。
+1. 复查 [azure-blog 部署环境](https://github.com/wanqingrongruo/RONI_BLOG/settings/environments)，缺失时自动创建。只允许 `gh-pages` 分支进入。本站由这个分支的工作流调用 main 上的构建任务。
 2. 读取站点部署令牌并通过标准输入交给 `gh secret set`，保存在环境密钥 `AZURE_STATIC_WEB_APPS_API_TOKEN` 中。令牌不会写入项目。请勿在聊天、日志和提交里粘贴令牌，也不要在终端开启命令追踪。
 3. 在 [Actions 仓库变量](https://github.com/wanqingrongruo/RONI_BLOG/settings/variables/actions)设置公开的 `AZURE_SITE_URL`，值为完整的默认 HTTPS 地址。
 4. 自动触发一次 main 的发布任务。日后的代码更新、站长发文、定时拉取都会沿用双站发布。
