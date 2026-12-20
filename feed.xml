@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+<title>Roni 的博客</title>
+<link>https://wanqingrongruo.github.io/RONI_BLOG/</link>
+<description>从移动端到全栈的学习笔记</description>
+<language>zh-CN</language>
+<atom:link href="https://wanqingrongruo.github.io/RONI_BLOG/feed.xml" rel="self" type="application/rss+xml"/>
+<item>
+  <title>从 iOS 到全栈：我的第一个博客</title>
+  <link>https://wanqingrongruo.github.io/RONI_BLOG/posts/first-deploy/</link>
+  <guid>https://wanqingrongruo.github.io/RONI_BLOG/posts/first-deploy/</guid>
+  <category>全栈</category>
+  <description>用一次真实的发布，串起前端、接口和云端部署。</description>
+  <pubDate>Sun, 20 Dec 2026 01:00:00 GMT</pubDate>
+</item>
+<item>
+  <title>用 Swift 读取博客的 JSON 接口</title>
+  <link>https://wanqingrongruo.github.io/RONI_BLOG/posts/swift-json/</link>
+  <guid>https://wanqingrongruo.github.io/RONI_BLOG/posts/swift-json/</guid>
+  <category>iOS</category>
+  <description>从 URLSession 出发，看看浏览器和 App 如何共享一份数据。</description>
+  <pubDate>Fri, 18 Dec 2026 01:00:00 GMT</pubDate>
+</item>
+<item>
+  <title>RSS 订阅是怎么工作的？</title>
+  <link>https://wanqingrongruo.github.io/RONI_BLOG/posts/how-rss-works/</link>
+  <guid>https://wanqingrongruo.github.io/RONI_BLOG/posts/how-rss-works/</guid>
+  <category>全栈</category>
+  <description>从一个简单的 XML 开始，理解阅读器如何发现新文章。</description>
+  <pubDate>Wed, 16 Dec 2026 01:00:00 GMT</pubDate>
+</item>
+<item>
+  <title>写在第一篇代码之前</title>
+  <link>https://wanqingrongruo.github.io/RONI_BLOG/posts/why-write/</link>
+  <guid>https://wanqingrongruo.github.io/RONI_BLOG/posts/why-write/</guid>
+  <category>随笔</category>
+  <description>为什么要写博客，以及我希望在这里记录什么。</description>
+  <pubDate>Mon, 14 Dec 2026 01:00:00 GMT</pubDate>
+</item>
+</channel>
+</rss>

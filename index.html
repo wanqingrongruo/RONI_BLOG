@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; img-src 'self' https: data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>Roni 的博客</title>
+  <meta name="description" content="一名 iOS 开发者，记录从移动端到全栈的学习笔记。">
+  
+  <link rel="canonical" href="https://wanqingrongruo.github.io/RONI_BLOG/">
+  <link rel="icon" href="./icon.svg">
+  <link rel="alternate" type="application/rss+xml" title="Roni 的博客" href="./feed.xml">
+  <link rel="stylesheet" href="./style.css">
+  <script src="./site.js" defer></script>
+  
+</head>
+<body data-root="./">
+  <header class="mast">
+    <a class="brand" href="./" aria-label="Roni 首页">Roni<span>.</span></a>
+    <nav aria-label="主导航">
+      <a href="./" aria-current="page">首页</a> <a href="./archive/">归档</a> <a href="./about/">关于</a>
+      <button type="button" id="search-open" aria-label="搜索文章"><svg class="icon search" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5.5 5.5"/></svg></button>
+      <a class="feed-link subscribe" href="./feed.xml" aria-label="订阅 RSS"><svg class="icon rss" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle fill="currentColor" stroke="none" cx="5" cy="19" r="2.45"/><path stroke-width="2.8" d="M3.5 11A9.5 9.5 0 0 1 13 20.5M3.5 4A16.5 16.5 0 0 1 20 20.5"/></svg><span>订阅</span></a>
+    </nav>
+  </header>
+  <main><section class="hero">
+    <div><h1>你好，我是 Roni<span>。</span></h1>
+    <p>一名 iOS 开发者，记录从移动端到全栈的学习笔记。</p>
+    <div class="social"><a href="https://github.com/wanqingrongruo" aria-label="GitHub"><svg class="icon github" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" fill="currentColor" d="M12 .7a11.6 11.6 0 0 0-3.67 22.6c.58.11.79-.25.79-.56v-2.16c-3.23.71-3.91-1.37-3.91-1.37-.53-1.34-1.29-1.7-1.29-1.7-1.05-.73.08-.71.08-.71 1.16.08 1.78 1.2 1.78 1.2 1.04 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.54-2.58-.3-5.29-1.3-5.29-5.74 0-1.27.46-2.3 1.2-3.12-.12-.3-.52-1.48.12-3.08 0 0 .98-.31 3.2 1.2a11 11 0 0 1 5.83 0c2.21-1.51 3.19-1.2 3.19-1.2.64 1.6.24 2.78.12 3.08.75.82 1.2 1.85 1.2 3.12 0 4.45-2.72 5.44-5.31 5.73.42.36.79 1.07.79 2.15v3.18c0 .31.21.68.8.56A11.6 11.6 0 0 0 12 .7Z"/></svg></a>
+    <a class="feed-link" aria-label="订阅 RSS" href="feed.xml"><svg class="icon rss" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle fill="currentColor" stroke="none" cx="5" cy="19" r="2.45"/><path stroke-width="2.8" d="M3.5 11A9.5 9.5 0 0 1 13 20.5M3.5 4A16.5 16.5 0 0 1 20 20.5"/></svg></a></div></div>
+    <img src="desk.webp" width="1922" height="818" alt="松林和群山前，一台微笑的电脑旁放着红色咖啡杯">
+  </section>
+  <section aria-labelledby="latest">
+    <div class="bar latest"><h2 id="latest">最新文章</h2>
+    <div class="filters" aria-label="文章分类" role="group"><button aria-pressed="true">全部</button><button aria-pressed="false">iOS</button><button aria-pressed="false">全栈</button><button aria-pressed="false">随笔</button></div></div>
+    <a class="row" data-category="全栈" href="posts/first-deploy/">
+      <time datetime="2026-12-20T09:00:00+08:00">2026.12.20</time>
+      <div><h3>从 iOS 到全栈：我的第一个博客</h3><p>用一次真实的发布，串起前端、接口和云端部署。</p><small>全栈</small></div>
+      <svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a class="row" data-category="iOS" href="posts/swift-json/">
+      <time datetime="2026-12-18T09:00:00+08:00">2026.12.18</time>
+      <div><h3>用 Swift 读取博客的 JSON 接口</h3><p>从 URLSession 出发，看看浏览器和 App 如何共享一份数据。</p><small>iOS</small></div>
+      <svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a class="row" data-category="全栈" href="posts/how-rss-works/">
+      <time datetime="2026-12-16T09:00:00+08:00">2026.12.16</time>
+      <div><h3>RSS 订阅是怎么工作的？</h3><p>从一个简单的 XML 开始，理解阅读器如何发现新文章。</p><small>全栈</small></div>
+      <svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a class="row" data-category="随笔" href="posts/why-write/">
+      <time datetime="2026-12-14T09:00:00+08:00">2026.12.14</time>
+      <div><h3>写在第一篇代码之前</h3><p>为什么要写博客，以及我希望在这里记录什么。</p><small>随笔</small></div>
+      <svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+  </section></main>
+  <footer><a href="./admin/">管理</a></footer>
+  <dialog id="search" aria-labelledby="search-title">
+    <div class="bar"><h2 id="search-title">搜索文章</h2><button data-close aria-label="关闭"><svg class="icon close" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14M5 19 19 5"/></svg></button></div>
+    <input type="search" placeholder="搜索标题、摘要和分类" aria-label="关键词" autofocus>
+    <div class="results" aria-live="polite"></div>
+  </dialog>
+  <dialog id="subscribe" aria-labelledby="subscribe-title">
+    <div class="bar"><h2 id="subscribe-title">订阅 RSS</h2><button data-close aria-label="关闭"><svg class="icon close" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14M5 19 19 5"/></svg></button></div>
+    <p>将订阅地址添加到 RSS 阅读器，就能收到新文章。</p>
+    <input readonly aria-label="订阅地址" value="https://wanqingrongruo.github.io/RONI_BLOG/feed.xml">
+    <div class="bar"><a href="./feed.xml">查看 XML</a><button class="btn dark" data-copy>复制地址</button></div>
+  </dialog>
+</body>
+</html>

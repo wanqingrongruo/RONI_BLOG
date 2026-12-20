@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; img-src 'self' https: data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>RSS 订阅是怎么工作的？ · Roni 的博客</title>
+  <meta name="description" content="从一个简单的 XML 开始，理解阅读器如何发现新文章。">
+  
+  <link rel="canonical" href="https://wanqingrongruo.github.io/RONI_BLOG/posts/how-rss-works/">
+  <link rel="icon" href="../../icon.svg">
+  <link rel="alternate" type="application/rss+xml" title="Roni 的博客" href="../../feed.xml">
+  <link rel="stylesheet" href="../../style.css">
+  <script src="../../site.js" defer></script>
+  
+</head>
+<body data-root="../../">
+  <header class="mast">
+    <a class="brand" href="../../" aria-label="Roni 首页">Roni<span>.</span></a>
+    <nav aria-label="主导航">
+      <a href="../../">首页</a> <a href="../../archive/">归档</a> <a href="../../about/">关于</a>
+      <button type="button" id="search-open" aria-label="搜索文章"><svg class="icon search" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5.5 5.5"/></svg></button>
+      <a class="feed-link subscribe" href="../../feed.xml" aria-label="订阅 RSS"><svg class="icon rss" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle fill="currentColor" stroke="none" cx="5" cy="19" r="2.45"/><path stroke-width="2.8" d="M3.5 11A9.5 9.5 0 0 1 13 20.5M3.5 4A16.5 16.5 0 0 1 20 20.5"/></svg><span>订阅</span></a>
+    </nav>
+  </header>
+  <main><article class="page reading">
+    <h1>RSS 订阅是怎么工作的？</h1>
+    <div class="meta"><time datetime="2026-12-16T09:00:00+08:00">2026.12.16</time> · 全栈</div>
+    <div class="prose"><p>想知道一个博客有没有更新，可以把它的订阅地址交给阅读器。阅读器会定期访问同一个 URL，取回一份 XML，和上次看到的条目比较。</p>
+<h2>怎么认出一篇文章</h2>
+<p>在本站的 <a href="../../feed.xml">feed.xml</a> 中，每个 <code>item</code> 都代表一篇文章。最值得关注的字段有三个。</p>
+<ul>
+<li><code>title</code> 是你在阅读列表里看到的标题。</li>
+<li><code>link</code> 是点开后访问的地址。</li>
+<li><code>guid</code> 标识这一篇文章。本站用文章的永久链接作为这个值。</li>
+</ul>
+<p>我改了一个错别字，标题可能会变，<code>guid</code> 却应该保持原样。这样阅读器就能识别出这是一篇旧文章的修订。具体的刷新时间取决于阅读器。</p>
+<h2>订阅别人的文章</h2>
+<p>同样的过程也能放进云端定时任务。这个博客会读取 Swift.org 的 Atom 源，把最近的标题和链接放在<a href="../../archive/">归档</a>底部。点开链接就能去原站阅读，外部文章不会混进本站的 RSS。</p>
+</div>
+    <a class="back" href="../../">返回首页</a>
+  </article></main>
+  <footer><a href="../../admin/">管理</a></footer>
+  <dialog id="search" aria-labelledby="search-title">
+    <div class="bar"><h2 id="search-title">搜索文章</h2><button data-close aria-label="关闭"><svg class="icon close" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14M5 19 19 5"/></svg></button></div>
+    <input type="search" placeholder="搜索标题、摘要和分类" aria-label="关键词" autofocus>
+    <div class="results" aria-live="polite"></div>
+  </dialog>
+  <dialog id="subscribe" aria-labelledby="subscribe-title">
+    <div class="bar"><h2 id="subscribe-title">订阅 RSS</h2><button data-close aria-label="关闭"><svg class="icon close" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14M5 19 19 5"/></svg></button></div>
+    <p>将订阅地址添加到 RSS 阅读器，就能收到新文章。</p>
+    <input readonly aria-label="订阅地址" value="https://wanqingrongruo.github.io/RONI_BLOG/feed.xml">
+    <div class="bar"><a href="../../feed.xml">查看 XML</a><button class="btn dark" data-copy>复制地址</button></div>
+  </dialog>
+</body>
+</html>

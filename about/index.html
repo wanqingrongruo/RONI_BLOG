@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; img-src 'self' https: data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>关于我 · Roni 的博客</title>
+  <meta name="description" content="一名 iOS 开发者，记录从移动端到全栈的学习笔记。">
+  
+  <link rel="canonical" href="https://wanqingrongruo.github.io/RONI_BLOG/about/">
+  <link rel="icon" href="../icon.svg">
+  <link rel="alternate" type="application/rss+xml" title="Roni 的博客" href="../feed.xml">
+  <link rel="stylesheet" href="../style.css">
+  <script src="../site.js" defer></script>
+  
+</head>
+<body data-root="../">
+  <header class="mast">
+    <a class="brand" href="../" aria-label="Roni 首页">Roni<span>.</span></a>
+    <nav aria-label="主导航">
+      <a href="../">首页</a> <a href="../archive/">归档</a> <a href="../about/" aria-current="page">关于</a>
+      <button type="button" id="search-open" aria-label="搜索文章"><svg class="icon search" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5.5 5.5"/></svg></button>
+      <a class="feed-link subscribe" href="../feed.xml" aria-label="订阅 RSS"><svg class="icon rss" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle fill="currentColor" stroke="none" cx="5" cy="19" r="2.45"/><path stroke-width="2.8" d="M3.5 11A9.5 9.5 0 0 1 13 20.5M3.5 4A16.5 16.5 0 0 1 20 20.5"/></svg><span>订阅</span></a>
+    </nav>
+  </header>
+  <main><article class="page reading">
+  <h1>关于我</h1>
+  <div class="prose"><p>你好，我是 Roni，一名 iOS 开发者，也接触过 Android。最近我在用这个博客学习全栈开发。</p>
+  <p>这里会记录我在移动端开发、搭建网站和自动化发布中遇到的问题。第一次来，可以从<a href="../posts/first-deploy/">博客的第一次部署</a>开始读。</p>
+  <h2>博客的另一面</h2>
+  <p>想在自己的 App 里显示这些文章，可以读取<a href="../api/posts.json">文章列表 JSON</a>。想跟着做一遍，可以在 <a href="https://github.com/wanqingrongruo/RONI_BLOG">GitHub 仓库</a>里找到源码和中文教程。</p>
+  <p><a class="feed-link" href="../feed.xml">订阅本站 RSS</a></p></div>
+</article></main>
+  <footer><a href="../admin/">管理</a></footer>
+  <dialog id="search" aria-labelledby="search-title">
+    <div class="bar"><h2 id="search-title">搜索文章</h2><button data-close aria-label="关闭"><svg class="icon close" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14M5 19 19 5"/></svg></button></div>
+    <input type="search" placeholder="搜索标题、摘要和分类" aria-label="关键词" autofocus>
+    <div class="results" aria-live="polite"></div>
+  </dialog>
+  <dialog id="subscribe" aria-labelledby="subscribe-title">
+    <div class="bar"><h2 id="subscribe-title">订阅 RSS</h2><button data-close aria-label="关闭"><svg class="icon close" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14M5 19 19 5"/></svg></button></div>
+    <p>将订阅地址添加到 RSS 阅读器，就能收到新文章。</p>
+    <input readonly aria-label="订阅地址" value="https://wanqingrongruo.github.io/RONI_BLOG/feed.xml">
+    <div class="bar"><a href="../feed.xml">查看 XML</a><button class="btn dark" data-copy>复制地址</button></div>
+  </dialog>
+</body>
+</html>

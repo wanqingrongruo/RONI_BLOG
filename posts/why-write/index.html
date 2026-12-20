@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; img-src 'self' https: data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>写在第一篇代码之前 · Roni 的博客</title>
+  <meta name="description" content="为什么要写博客，以及我希望在这里记录什么。">
+  
+  <link rel="canonical" href="https://wanqingrongruo.github.io/RONI_BLOG/posts/why-write/">
+  <link rel="icon" href="../../icon.svg">
+  <link rel="alternate" type="application/rss+xml" title="Roni 的博客" href="../../feed.xml">
+  <link rel="stylesheet" href="../../style.css">
+  <script src="../../site.js" defer></script>
+  
+</head>
+<body data-root="../../">
+  <header class="mast">
+    <a class="brand" href="../../" aria-label="Roni 首页">Roni<span>.</span></a>
+    <nav aria-label="主导航">
+      <a href="../../">首页</a> <a href="../../archive/">归档</a> <a href="../../about/">关于</a>
+      <button type="button" id="search-open" aria-label="搜索文章"><svg class="icon search" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5.5 5.5"/></svg></button>
+      <a class="feed-link subscribe" href="../../feed.xml" aria-label="订阅 RSS"><svg class="icon rss" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle fill="currentColor" stroke="none" cx="5" cy="19" r="2.45"/><path stroke-width="2.8" d="M3.5 11A9.5 9.5 0 0 1 13 20.5M3.5 4A16.5 16.5 0 0 1 20 20.5"/></svg><span>订阅</span></a>
+    </nav>
+  </header>
+  <main><article class="page reading">
+    <h1>写在第一篇代码之前</h1>
+    <div class="meta"><time datetime="2026-12-14T09:00:00+08:00">2026.12.14</time> · 随笔</div>
+    <div class="prose"><p>做 iOS 开发时，我常常从一个 URL 开始工作。请求发出去，拿到 JSON，解码，更新界面。这个流程很熟悉。但如果把镜头往前移一点，那个 URL 由谁提供？当我按下发布，内容又去了哪里？</p>
+<p>我想用这个博客把这些问题一件件弄明白。</p>
+<h2>给每篇笔记留一个实验</h2>
+<p>读一篇部署笔记，就试着改一行标题，看它什么时候出现在另一台设备上。读一篇接口笔记，就在 Playground 里发一次请求，故意写错路径，再看看返回了什么。</p>
+<p>这里会放一些移动开发的经验、学习全栈的过程，也会留一点篇幅给这些实验里没想到的收获。</p>
+</div>
+    <a class="back" href="../../">返回首页</a>
+  </article></main>
+  <footer><a href="../../admin/">管理</a></footer>
+  <dialog id="search" aria-labelledby="search-title">
+    <div class="bar"><h2 id="search-title">搜索文章</h2><button data-close aria-label="关闭"><svg class="icon close" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14M5 19 19 5"/></svg></button></div>
+    <input type="search" placeholder="搜索标题、摘要和分类" aria-label="关键词" autofocus>
+    <div class="results" aria-live="polite"></div>
+  </dialog>
+  <dialog id="subscribe" aria-labelledby="subscribe-title">
+    <div class="bar"><h2 id="subscribe-title">订阅 RSS</h2><button data-close aria-label="关闭"><svg class="icon close" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14M5 19 19 5"/></svg></button></div>
+    <p>将订阅地址添加到 RSS 阅读器，就能收到新文章。</p>
+    <input readonly aria-label="订阅地址" value="https://wanqingrongruo.github.io/RONI_BLOG/feed.xml">
+    <div class="bar"><a href="../../feed.xml">查看 XML</a><button class="btn dark" data-copy>复制地址</button></div>
+  </dialog>
+</body>
+</html>

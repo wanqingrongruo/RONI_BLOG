@@ -1,0 +1,11 @@
+name: 2 · 构建并上线博客
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+  issues: read
+  pages: write
+  id-token: write
+jobs:
+  site:
+    uses: wanqingrongruo/RONI_BLOG/.github/workflows/build.yml@main

@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; img-src 'self' https: data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>从 iOS 到全栈：我的第一个博客 · Roni 的博客</title>
+  <meta name="description" content="用一次真实的发布，串起前端、接口和云端部署。">
+  
+  <link rel="canonical" href="https://wanqingrongruo.github.io/RONI_BLOG/posts/first-deploy/">
+  <link rel="icon" href="../../icon.svg">
+  <link rel="alternate" type="application/rss+xml" title="Roni 的博客" href="../../feed.xml">
+  <link rel="stylesheet" href="../../style.css">
+  <script src="../../site.js" defer></script>
+  
+</head>
+<body data-root="../../">
+  <header class="mast">
+    <a class="brand" href="../../" aria-label="Roni 首页">Roni<span>.</span></a>
+    <nav aria-label="主导航">
+      <a href="../../">首页</a> <a href="../../archive/">归档</a> <a href="../../about/">关于</a>
+      <button type="button" id="search-open" aria-label="搜索文章"><svg class="icon search" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5.5 5.5"/></svg></button>
+      <a class="feed-link subscribe" href="../../feed.xml" aria-label="订阅 RSS"><svg class="icon rss" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle fill="currentColor" stroke="none" cx="5" cy="19" r="2.45"/><path stroke-width="2.8" d="M3.5 11A9.5 9.5 0 0 1 13 20.5M3.5 4A16.5 16.5 0 0 1 20 20.5"/></svg><span>订阅</span></a>
+    </nav>
+  </header>
+  <main><article class="page reading">
+    <h1>从 iOS 到全栈：我的第一个博客</h1>
+    <div class="meta"><time datetime="2026-12-20T09:00:00+08:00">2026.12.20</time> · 全栈</div>
+    <div class="prose"><p>在浏览器里查看本页的网页源代码，搜索「从一次提交开始」。你会看到下面的小标题已经在 HTML 里了。即使暂时关掉 JavaScript，文章依旧能读。</p>
+<h2>从一次提交开始</h2>
+<p>在 iOS 里，源代码要先经过编译，才能安装到手机上。这里也有一道构建工序。每次我把改动推到 GitHub，云端都会启动一台临时的 Linux 机器，安装项目依赖，再运行测试和构建脚本。</p>
+<p>脚本读取两份内容。一份是仓库里的 Markdown 文件，另一份来自我用博客后台提交的 GitHub Issues。它把文章按发布日期排序，再把同一份数据写成三种文件。</p>
+<ul>
+<li><strong>HTML</strong> 给浏览器，负责显示你正在看的页面。</li>
+<li><strong>JSON</strong> 给程序，方便在 App 里做文章列表。</li>
+<li><strong>XML</strong> 给 RSS 阅读器，用来判断有哪些新文章。</li>
+</ul>
+<h2>谁在响应你的请求</h2>
+<p>构建结束后，GitHub Pages 接手这些文件。浏览器通过域名找到服务，建立 HTTPS 连接，再请求文章对应的 HTML。服务器把文件交给浏览器，浏览器再加载里面引用的样式和图片。</p>
+<p>可以试着打开<a href="../../api/posts.json">文章列表接口</a>，找到这篇文章的 <code>slug</code>。它也是浏览器地址栏里 <code>posts/</code> 后面的那一段。下次改标题，网址仍然有效。</p>
+<h2>发布有两个完成时刻</h2>
+<p>后台提交成功时，内容刚写进 GitHub。要等云端的构建和部署也完成，读者才会看到新版。如果我刚提交了一篇文章却在首页看不见，第一步就是看 <a href="https://github.com/wanqingrongruo/RONI_BLOG/actions">Actions 运行记录</a>。</p>
+</div>
+    <a class="back" href="../../">返回首页</a>
+  </article></main>
+  <footer><a href="../../admin/">管理</a></footer>
+  <dialog id="search" aria-labelledby="search-title">
+    <div class="bar"><h2 id="search-title">搜索文章</h2><button data-close aria-label="关闭"><svg class="icon close" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14M5 19 19 5"/></svg></button></div>
+    <input type="search" placeholder="搜索标题、摘要和分类" aria-label="关键词" autofocus>
+    <div class="results" aria-live="polite"></div>
+  </dialog>
+  <dialog id="subscribe" aria-labelledby="subscribe-title">
+    <div class="bar"><h2 id="subscribe-title">订阅 RSS</h2><button data-close aria-label="关闭"><svg class="icon close" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14M5 19 19 5"/></svg></button></div>
+    <p>将订阅地址添加到 RSS 阅读器，就能收到新文章。</p>
+    <input readonly aria-label="订阅地址" value="https://wanqingrongruo.github.io/RONI_BLOG/feed.xml">
+    <div class="bar"><a href="../../feed.xml">查看 XML</a><button class="btn dark" data-copy>复制地址</button></div>
+  </dialog>
+</body>
+</html>

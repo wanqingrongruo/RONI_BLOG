@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; img-src 'self' https: data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>写文章 · Roni 的博客</title>
+  <meta name="description" content="一名 iOS 开发者，记录从移动端到全栈的学习笔记。">
+  <meta name="robots" content="noindex">
+  <link rel="canonical" href="https://wanqingrongruo.github.io/RONI_BLOG/admin/">
+  <link rel="icon" href="../icon.svg">
+  <link rel="alternate" type="application/rss+xml" title="Roni 的博客" href="../feed.xml">
+  <link rel="stylesheet" href="../style.css">
+  <script src="../site.js" defer></script>
+  <script type="module" src="../editor.mjs"></script>
+</head>
+<body data-root="../">
+  <header class="mast">
+    <a class="brand" href="../" aria-label="Roni 首页">Roni<span>.</span></a>
+    <nav aria-label="主导航">
+      <a href="../">首页</a> <a href="../archive/">归档</a> <a href="../about/">关于</a>
+      <button type="button" id="search-open" aria-label="搜索文章"><svg class="icon search" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5.5 5.5"/></svg></button>
+      <a class="feed-link subscribe" href="../feed.xml" aria-label="订阅 RSS"><svg class="icon rss" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle fill="currentColor" stroke="none" cx="5" cy="19" r="2.45"/><path stroke-width="2.8" d="M3.5 11A9.5 9.5 0 0 1 13 20.5M3.5 4A16.5 16.5 0 0 1 20 20.5"/></svg><span>订阅</span></a>
+    </nav>
+  </header>
+  <main><section class="page editor">
+  <div class="bar heading"><h1>写文章</h1><a class="manage" href="https://github.com/wanqingrongruo/RONI_BLOG/issues?q=is%3Aissue+author%3Awanqingrongruo" target="_blank" rel="noopener">管理已发布文章 <svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+  <form data-repo="https://github.com/wanqingrongruo/RONI_BLOG">
+    <div class="fields"><label>标题<input name="title" placeholder="文章标题" required maxlength="120"></label>
+    <label>分类<select name="category"><option>新闻</option><option>iOS</option><option>全栈</option><option>随笔</option></select></label></div>
+    <div class="bar"><label for="body">正文</label><div class="switch"><button type="button" aria-pressed="true">编辑</button><button type="button" aria-pressed="false">预览</button></div></div>
+    <textarea id="body" name="body" placeholder="用 Markdown 写下正文…" maxlength="60000" required></textarea>
+    <div class="prose preview" hidden></div>
+    <div class="bar actions"><button class="btn" type="button" id="save">保存本地草稿</button>
+    <button type="submit" class="btn dark">前往 GitHub 发布 <svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></button></div>
+    <p>仅站长提交的公开 Issue 会发布到博客。</p>
+    <div role="status"></div>
+    <a class="continue" hidden target="_blank" rel="noopener">打开 GitHub，粘贴正文后提交 <svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+  </form>
+</section></main>
+  <footer><a href="../">返回首页</a></footer>
+  <dialog id="search" aria-labelledby="search-title">
+    <div class="bar"><h2 id="search-title">搜索文章</h2><button data-close aria-label="关闭"><svg class="icon close" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14M5 19 19 5"/></svg></button></div>
+    <input type="search" placeholder="搜索标题、摘要和分类" aria-label="关键词" autofocus>
+    <div class="results" aria-live="polite"></div>
+  </dialog>
+  <dialog id="subscribe" aria-labelledby="subscribe-title">
+    <div class="bar"><h2 id="subscribe-title">订阅 RSS</h2><button data-close aria-label="关闭"><svg class="icon close" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14M5 19 19 5"/></svg></button></div>
+    <p>将订阅地址添加到 RSS 阅读器，就能收到新文章。</p>
+    <input readonly aria-label="订阅地址" value="https://wanqingrongruo.github.io/RONI_BLOG/feed.xml">
+    <div class="bar"><a href="../feed.xml">查看 XML</a><button class="btn dark" data-copy>复制地址</button></div>
+  </dialog>
+</body>
+</html>
