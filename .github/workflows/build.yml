@@ -93,3 +93,57 @@ jobs:
             sleep 15
           done
           exit 1
+  cloudbase:
+    # 添加环境密钥后再设置仓库变量 CLOUDBASE_ENV_ID，启用测试站。
+    if: github.ref == 'refs/heads/gh-pages' && vars.CLOUDBASE_ENV_ID != ''
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    permissions:
+      contents: read
+    environment:
+      name: cloudbase-blog
+      url: ${{ vars.CLOUDBASE_SITE_URL }}
+    env:
+      CLOUDBASE_ENV_ID: ${{ vars.CLOUDBASE_ENV_ID }}
+      CLOUDBASE_SITE_URL: ${{ vars.CLOUDBASE_SITE_URL }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ needs.build.outputs.revision }}
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version-file: .nvmrc
+      - uses: actions/download-artifact@v8
+        with:
+          name: github-pages
+          path: snapshot
+      - name: 准备同一份静态站点并安装 CloudBase CLI
+        run: |
+          [[ "$CLOUDBASE_SITE_URL" == "https://$CLOUDBASE_ENV_ID-"*.tcloudbaseapp.com/ ]] || {
+            echo "::error::请核对环境 ID 和静态网站托管默认域名"
+            exit 1
+          }
+          mkdir dist
+          tar -xf snapshot/artifact.tar -C dist
+          test -s dist/index.html
+          npm ci --ignore-scripts
+          npm install --prefix "$RUNNER_TEMP/tcb" --ignore-scripts --no-audit --no-fund @cloudbase/cli@3.10.1
+      - name: 使用环境密钥上传到 CloudBase 根目录
+        env:
+          CLOUDBASE_API_KEY: ${{ secrets.CLOUDBASE_API_KEY }}
+        run: |
+          : "${CLOUDBASE_API_KEY:?请在 cloudbase-blog 添加 CLOUDBASE_API_KEY}"
+          # CLI 可能在当前目录保存凭证。登录和上传都从临时目录执行。
+          cd "$RUNNER_TEMP/tcb"
+          ./node_modules/.bin/tcb login --cloudbase-api-key "$CLOUDBASE_API_KEY" -e "$CLOUDBASE_ENV_ID" >/dev/null
+          unset CLOUDBASE_API_KEY
+          ./node_modules/.bin/tcb hosting deploy "$GITHUB_WORKSPACE/dist" -e "$CLOUDBASE_ENV_ID" --verify
+      - name: 验证腾讯云默认域名、文章和 RSS
+        run: |
+          for attempt in 1 2 3 4; do
+            if npm run verify -- "$CLOUDBASE_SITE_URL" --snapshot dist; then exit 0; fi
+            sleep 15
+          done
+          exit 1

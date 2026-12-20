@@ -1,6 +1,7 @@
 node_modules/
 dist/
 dist-azure/
+dist-cloudbase/
 .swa/
 .env
 .env.*
