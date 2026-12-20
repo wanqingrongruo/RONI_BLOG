@@ -41,14 +41,14 @@ npm run setup:azure -- create
 - 应用 `roni-blog` 通过 `az staticwebapp create --sku Free` 创建。遇到同名的其他资源，脚本会停止。重复执行时可复用本项目已创建的免费站点。
 - 脚本会打印默认 HTTPS 地址。在 Azure 门户的「静态 Web 应用」中打开它，确认概览页的计划为 Free。此时出现欢迎页面正常，下一步才会上传博客。
 
-如果提示 `Microsoft.Web` 未注册，在「订阅 → 资源提供程序」查看该提供程序的注册情况。若提示无权限，请检查所选订阅和资源组访问权限。不要为解决权限问题切换付费 SKU。
+本次新订阅第一次创建时遇到了 `MissingSubscriptionRegistration`。如果错误指向 `Microsoft.Web`，在确认默认订阅正确后运行 `az provider register --namespace Microsoft.Web --wait`，再执行上面的创建命令。若提示无权限，请检查所选订阅和资源组访问权限。不要为解决权限问题切换付费 SKU。
 
 ## 3. 把发布权限交给 GitHub Actions
 
-SSH 可以推送代码，配置环境密钥还需要仓库管理员授权。先用 GitHub CLI 登录 `wanqingrongruo`。已登录时只核对账号即可。
+SSH 可以推送代码，配置环境密钥还需要仓库管理员授权。Mac 上按 ⌘ + 空格搜索「终端」，运行第 1 节的 `export PATH` 后即可使用 `gh`。如已登录，只需核对账号。首次登录会在终端显示一次性设备码，`--clipboard` 会同时复制它。根据提示按回车，在 [GitHub 官方设备页](https://github.com/login/device) 粘贴，确认应用为 GitHub CLI、账号为 `wanqingrongruo`。过期后重新运行登录命令即可。
 
 ```zsh
-gh auth login --hostname github.com --web --git-protocol ssh --skip-ssh-key
+gh auth login --hostname github.com --web --clipboard --git-protocol ssh --skip-ssh-key
 gh api user --jq .login
 npm run setup:azure -- prepare-github
 ```
@@ -70,7 +70,9 @@ npm run setup:azure -- connect
 
 ## 4. 验证两个站点
 
-到 [Actions](https://github.com/wanqingrongruo/RONI_BLOG/actions) 打开「2 · 构建并上线博客」。`site / build` 读取一次文章和 RSS，`site / deploy` 和 `site / azure` 分别部署。尚未设置仓库变量时 Azure 会显示跳过，已有 Pages 不受影响。
+到 [Actions](https://github.com/wanqingrongruo/RONI_BLOG/actions) 打开「2 · 构建并上线博客」。`site / build` 读取一次文章和 RSS，`site / deploy` 和 `site / azure` 分别部署。Azure 任务用[微软 SWA CLI](https://learn.microsoft.com/azure/static-web-apps/static-web-apps-cli-deploy) 将 `dist-azure` 上传到生产环境，只有上传步骤能读取部署密钥。尚未设置仓库变量时 Azure 会显示跳过，已有 Pages 不受影响。
+
+上线后在浏览器网络面板检查 `editor.mjs`。若配置 `trailingSlash: always`，脚本会跳转到 `editor.mjs/`，导致相对导入的模块地址错误。本项目使用 `auto`，目录保留斜杠，文件直接返回 200。验证脚本会将意外的跳转视为失败。
 
 两端的 `health.json` 应有相同的 `revision`、`posts` 和 `sources`。Azure 的文章 JSON、RSS 原文链接、订阅弹窗应指向 Azure，RSS 的 guid 和 HTML 的 canonical 则保留原站标识。后台最终提交仍使用 GitHub。浏览器草稿按站点隔离。
 

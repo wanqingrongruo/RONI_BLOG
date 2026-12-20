@@ -14,7 +14,7 @@ const version = Date.now()
 async function read(path, type) {
   const url = new URL(path, base)
   url.searchParams.set('check', version)
-  const r = await fetch(url, { signal: AbortSignal.timeout(20000) })
+  const r = await fetch(url, { signal: AbortSignal.timeout(20000), redirect: 'manual' })
   console.log(r.status, path || '/', r.headers.get('Content-Type'))
   assert.equal(r.status, 200, path)
   assert.ok(r.headers.get('Content-Type')?.includes(type), path + ' 响应类型错误')
@@ -23,7 +23,8 @@ async function read(path, type) {
 const [health, index, admin, posts, xml, reading] = await Promise.all([
   read('health.json', 'json'), read('', 'html'), read('admin/', 'html'),
   read('api/posts.json', 'json'), read('feed.xml', 'xml'), read('api/reading.json', 'json'),
-  read('editor.mjs', 'javascript'), read('style.css', 'css')
+  read('editor.mjs', 'javascript'), read('style.css', 'css'),
+  read('markdown.mjs', 'javascript'), read('post.mjs', 'javascript'), read('site.js', 'javascript')
 ])
 assert.equal(health.status, 'ok')
 assert.equal(health.posts, posts.length)

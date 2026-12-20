@@ -39,7 +39,8 @@ export async function stageAzure(value, directory = '.') {
     .replaceAll('<atom:link href="' + siteURL, '<atom:link href="' + target))
 
   const config = {
-    trailingSlash: 'always',
+    // 文件地址必须保持原样，否则 editor.mjs/ 会改变相对 import 的解析目录。
+    trailingSlash: 'auto',
     mimeTypes: { '.mjs': 'text/javascript', '.xml': 'application/xml', '.webp': 'image/webp' }
   }
   await writeFile(join(dest, 'staticwebapp.config.json'), JSON.stringify(config, null, 2))

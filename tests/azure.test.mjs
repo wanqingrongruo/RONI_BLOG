@@ -33,6 +33,7 @@ test('两站共享文章和版本，镜像链接留在 Azure，保留原订阅�
   for (const [path, value] of Object.entries(files)) await writeFile(join(dir, 'dist', path), value)
   await stageAzure(azure, dir)
   const read = path => readFile(join(dir, 'dist-azure', path), 'utf8')
+  assert.equal(JSON.parse(await read('staticwebapp.config.json')).trailingSlash, 'auto')
   const xml = await read('feed.xml')
   assert.ok(xml.includes('<guid>' + post.url + '</guid>'))
   assert.equal(parseFeed(xml, { name: 'Roni', url: azure })[0].url, azure + 'posts/hello/')
