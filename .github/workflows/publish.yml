@@ -1,0 +1,24 @@
+name: 1 · 触发博客发布
+on:
+  push:
+    branches: [main]
+  issues:
+    types: [opened, edited, closed, reopened, deleted, transferred]
+  schedule:
+    - cron: '23 1 * * *'
+  workflow_dispatch:
+
+# Pages 的环境规则只接受 gh-pages。这里用临时令牌调度该分支的发布入口。
+permissions:
+  actions: write
+  contents: read
+jobs:
+  dispatch:
+    if: github.event_name != 'issues' || github.event.issue.user.id == 11460183
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: 将任务交给 Pages 发布分支
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run publish.yml --repo "$GITHUB_REPOSITORY" --ref gh-pages
